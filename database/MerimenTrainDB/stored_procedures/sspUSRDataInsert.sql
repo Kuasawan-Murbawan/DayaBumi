@@ -1,5 +1,5 @@
 
-USE MerimentrainDB;
+USE MerimenTrainDB;
 GO
 
 CREATE OR ALTER PROCEDURE sspUSRDataInsert
@@ -25,7 +25,7 @@ BEGIN
   DECLARE @lb_exists BIT = 0;
 
 -- CHECK FOR DUPLICATED EMAIL
-  IF EXISTS(SELECT 1 FROM USR_DATA WITH (NOLOCK) WHERE vaEMAIL=@as_email AND btACTIVE=1)
+  IF EXISTS(SELECT 1 FROM USR_DATA WITH (NOLOCK) WHERE vaEMAIL=@as_email)
     BEGIN
       SET @lb_exists = 1;
       SET @ai_newuserid = 0;
