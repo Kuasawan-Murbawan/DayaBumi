@@ -39,7 +39,7 @@ EXEC dbo.sspUSRDataSearch
 EXEC dbo.sspUSRDataSearch
     @ai_userid  = NULL,
     @as_name    = N'Tan',
-    @ai_profid  = 1,
+    @ai_profid  = 6,
     @abt_active = 1;
 
 -- =============================================
