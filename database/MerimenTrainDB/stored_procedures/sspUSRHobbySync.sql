@@ -11,7 +11,6 @@ GO
   AS 
   BEGIN
     SET NOCOUNT ON;
-
     SET @as_errmsg = N'';
 
     DECLARE @li_currenthobby INT;
