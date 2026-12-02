@@ -17,28 +17,41 @@ BEGIN
     SET NOCOUNT ON;
     DECLARE @ldt_now DATETIME = GETDATE();
 
-    UPDATE dbo.USR_DATA
-    SET vaNAME        = @as_name,
-        dtDOB         = @adt_dob,
-        vaABOUTME     = @as_aboutme,
-        iPROFID       = @ai_profid,
-        vaIC          = @as_ic,
-        siAGE         = @asi_age,
-        aGENDER       = @aa_gender,
-        bCONTACTMASK  = @ab_contactmask,
-        mnEXPECTEDSAL = @amn_expectedsal,
-        nEXPYEARS     = @an_expyears,
-        dtUPDATED     = @ldt_now
-    WHERE iUSERID = @ai_userid AND btACTIVE = 1;
+    BEGIN TRY
+        BEGIN TRAN
+            UPDATE dbo.USR_DATA
+            SET vaNAME        = @as_name,
+                dtDOB         = @adt_dob,
+                vaABOUTME     = @as_aboutme,
+                iPROFID       = @ai_profid,
+                vaIC          = @as_ic,
+                siAGE         = @asi_age,
+                aGENDER       = @aa_gender,
+                bCONTACTMASK  = @ab_contactmask,
+                mnEXPECTEDSAL = @amn_expectedsal,
+                nEXPYEARS     = @an_expyears,
+                dtUPDATED     = @ldt_now
+            WHERE iUSERID = @ai_userid AND btACTIVE = 1;
 
-    SET @ai_result = @@ROWCOUNT;
+            SET @ai_result = @@ROWCOUNT;
 
-    -- Populate AUDIT LOG table
-    
-    IF @ai_result > 0
-    BEGIN
-        INSERT INTO dbo.USR_AUDITLOG (iUSERID, aACTION, vaREMARKS)
-        VALUES (@ai_userid, 'U', N'Profile updated by user');
-    END
+            -- Populate AUDIT LOG table
+            
+            IF @ai_result > 0
+            BEGIN
+                INSERT INTO dbo.USR_AUDITLOG (iUSERID, aACTION, vaREMARKS)
+                VALUES (@ai_userid, 'U', N'Profile updated by user');
+            END
+
+            COMMIT TRAN;
+
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRAN;
+            SET @ai_result = -1;
+            THROW;
+    END CATCH
+
 END
 GO

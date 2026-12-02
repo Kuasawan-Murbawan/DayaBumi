@@ -77,6 +77,7 @@
     <cfreturn response>
   </cffunction>
 
+  <!--- NEW IMPLEMENTATION: createObject --->
   <cffunction name="getFullBiodata2" access="public" returntype="struct">
     <cfargument name="userID" type="numeric" required="true">
 
@@ -113,8 +114,42 @@
   </cffunction>
 
   <!--- UPDATE USER DATA --->
-  <cffunction name="updateUserBiodata" returntype="integer">
-    <cfparam name="name">
+  <cffunction name="updateUserBiodata" returntype="struct">
+    <cfargument name="userID"       type="numeric"  required="true">
+    <cfargument name="name"         type="string"   required="true">
+    <cfargument name="dob"          type="any"      required="true">
+    <cfargument name="aboutMe"      type="string"   required="false" default="">
+    <cfargument name="profID"       type="numeric"  required="true">
+    <cfargument name="ic"           type="string"   required="true">
+    <cfargument name="age"          type="numeric"  required="true">
+    <cfargument name="gender"       type="string"   required="true">
+    <cfargument name="contactMask"  type="numeric"  required="false" default="0">
+    <cfargument name="expectedSal"  type="numeric"  required="false" default="0">
+    <cfargument name="expYears"     type="numeric"  required="false" default="0">
+
+    <cfset var spResult = 0>
+    <cfset var response = {}>
+
+    <cfstoredproc procedure="dbo.sspUSRDataUpdate">
+      <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="in" dbvarname="@ai_userid"        value="#val(arguments.userID)#">
+      <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in"  dbvarname="@as_name"         value="#trim(arguments.name)#">
+      <cfprocparam cfsqltype="CF_SQL_TIMESTAMP" type="in"  dbvarname="@adt_dob"         value="#parseDateTime(arguments.dob)#">
+      <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in"  dbvarname="@as_aboutme"      value="#trim(arguments.aboutMe)#">
+      <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="in"  dbvarname="@ai_profid"       value="#val(arguments.profID)#">
+      <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in"  dbvarname="@as_ic"           value="#trim(arguments.ic)#">
+      <cfprocparam cfsqltype="CF_SQL_SMALLINT"  type="in"  dbvarname="@asi_age"         value="#val(arguments.age)#">
+      <cfprocparam cfsqltype="CF_SQL_CHAR"      type="in"  dbvarname="@aa_gender"       value="#trim(arguments.gender)#">
+      <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="in"  dbvarname="@ab_contactmask"  value="#val(arguments.contactMask)#">
+      <cfprocparam cfsqltype="CF_SQL_MONEY"     type="in"  dbvarname="@amn_expectedsal" value="#val(arguments.expectedSal)#">
+      <cfprocparam cfsqltype="CF_SQL_NUMERIC"   type="in"  dbvarname="@an_expyears"     value="#val(arguments.expYears)#" scale="1">
+
+      <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="out" dbvarname="@ai_result"      variable="spResult">
+    
+    </cfstoredproc>
+
+    <cfset response.result = val(spResult)>
+    <cfreturn response>
+
   </cffunction>
 
 </cfcomponent>
