@@ -23,7 +23,9 @@
         <span class="navbar-brand mb-0 h1">Biodata Portal - #encodeForHTML(SESSION.userName)#</span>
       </cfoutput>
       <div class="ml-auto">
-        <a href="logout.cfm" class="btn btn-outline-light btn-sm">Logout</a>
+        <a href="edit_profile.cfm" class="btn btn-outline-light btn-sm px-4">Edit Profile</a>
+        <a href="logout.cfm" class="btn btn-outline-light btn-sm ml-3 px-4">Logout</a>
+
       </div>
     </div>
   </nav>

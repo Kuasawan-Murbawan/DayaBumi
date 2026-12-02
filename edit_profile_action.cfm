@@ -17,6 +17,7 @@
 <cfparam name="FORM.contactpreference" default="0">
 <cfparam name="FORM.expectedSal" default="0">
 <cfparam name="FORM.expYears" default="0">
+<cfparam name="FORM.hobby" default="">
 
  <!--- 3. VALIDATE ALL INPUT FROM FORM --->
 
@@ -76,6 +77,8 @@
   userID      = currentUserID,
   hobbyIDList = FORM.hobby
 )>
+
+<!--- TODO: unselect hobby will not unselect it in the database --->
 
 <cfif hobbyResult.result EQ -1>
   <cfset SESSION.errorMsg = len(trim(hobbyResult.errMsg)) ? hobbyResult.errMsg : "Profile updated, but hobbies could not be synced.">
