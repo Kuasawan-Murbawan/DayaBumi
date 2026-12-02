@@ -15,17 +15,17 @@
 
         <cfargument  name="userID" required="yes">
         <cfquery name="qUser">
-            SELECT profID 
-            FROM biodata 
-            WHERE userID=<cfqueryparam value="#val(userID)#" cfsqltype="cf_sql_integer">
+            SELECT iPROFID 
+            FROM dbo.USR_DATA 
+            WHERE iUSERID=<cfqueryparam value="#val(userID)#" cfsqltype="cf_sql_integer">
         </cfquery>
 
-        <cfset profID = trim(qUser.profID)>
+        <cfset profID = trim(qUser.iPROFID)>
 
         <cfquery name="professionDetails" >
-            SELECT profID, name 
-            FROM profession 
-            WHERE profID=<cfqueryparam value="#profID#" cfsqltype="cf_sql_integer">
+            SELECT iPROFID, vaPROFNAME 
+            FROM dbo.USR_PROF 
+            WHERE iPROFID=<cfqueryparam value="#profID#" cfsqltype="cf_sql_integer">
         </cfquery>
 
         <cfreturn professionDetails>

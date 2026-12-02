@@ -19,21 +19,21 @@
 <!--- FETCH USER USING EMAIL --->
 
 <cfquery name="qUser">
-  SELECT userID, email, name, passwordHash  
-  FROM biodata 
-  WHERE email=<cfqueryparam value="#trim(FORM.email)#" cfsqltype="CF_SQL_VARCHAR">
+  SELECT iUSERID, vaEMAIL, vaNAME, vaPASSWDHASH  
+  FROM dbo.USR_DATA 
+  WHERE vaEMAIL=<cfqueryparam value="#trim(FORM.email)#" cfsqltype="CF_SQL_VARCHAR">
 </cfquery>
 
 <cfset hashPw = lcase(hash(trim(FORM.password), "SHA-256"))>
 
-<cfif qUser.recordCount EQ 1 AND compare(qUser.passwordHash, hashPw) eq 0>
+<cfif qUser.recordCount EQ 1 AND compare(qUser.vaPASSWDHASH, hashPw) eq 0>
 
     <!--- TELL APPLICATION THAT THE USER IS LOGGED IN --->
     <cfset sessionRotate()>
     <cfset SESSION.isLoggedIn = true>
-    <cfset SESSION.userID = qUser.userID>
-    <cfset SESSION.userName = qUser.name>
-    <cfset SESSION.successMsg = "login successful, welcome #qUser.name#">
+    <cfset SESSION.userID = qUser.iUSERID>
+    <cfset SESSION.userName = qUser.vaNAME>
+    <cfset SESSION.successMsg = "login successful, welcome #qUser.vaNAME#">
     <cflocation url="landing.cfm" addtoken="false">
 
     <cfelse>

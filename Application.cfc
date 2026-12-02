@@ -2,7 +2,7 @@
 component{
 
     // APPLICATION SETTINGS
-    this.name = "DayaBumiPortal_v1";
+    this.name = "DayaBumiPortal_v2";
     this.applicationTimeout = createTimeSpan(1,0,0,0); // 1 day
     this.sessionManagement = true; // enable session
     this.sessionTimeout = createTimespan(0, 0, 30, 0) // 30 mins timeout session

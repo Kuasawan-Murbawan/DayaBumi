@@ -15,9 +15,9 @@
         <cfargument  name="userID" required="yes">
 
         <cfquery name="qUserHobbies">
-            SELECT hobbyID
-            FROM UserHobbies
-            WHERE userID=<cfqueryparam value="#val(userID)#" cfsqltype="cf_sql_integer">
+            SELECT iHOBBYID
+            FROM dbo.USR_HOBBYMAP
+            WHERE iUSERID=<cfqueryparam value="#val(userID)#" cfsqltype="cf_sql_integer">
         </cfquery>
 
         <!--- this will return hobbyID only, not the name or details, so need to fetch hobbies table --->
@@ -25,9 +25,9 @@
         <cfset hobbyIdList = valueList(qUserHobbies.hobbyID)>
 
         <cfquery name="hobbiesDetails">
-            SELECT hobbyID, name, location
-            FROM hobbies
-            WHERE hobbyID in (<cfqueryparam value="#hobbyIDList#" cfsqltype="CF_SQL_INTEGER" list="true">)
+            SELECT iHOBBYID, vaHOBBYNAME, vaLocation
+            FROM dbo.USR_HOBBY
+            WHERE iHOBBYID in (<cfqueryparam value="#hobbyIDList#" cfsqltype="CF_SQL_INTEGER" list="true">)
         </cfquery>
 
         <cfreturn hobbiesDetails>
@@ -38,11 +38,11 @@
         <cfargument  name="userID" required="yes">
 
         <cfquery name="hobbiesDetails">
-            SELECT userHobbies.hobbyid, hobbies.name, hobbies.location
-            FROM hobbies
-            JOIN userHobbies
-            ON hobbies.hobbyID = userHobbies.hobbyID
-            WHERE userHobbies.userID = <cfqueryparam value="#userID#" cfsqltype="cf_sql_integer">
+            SELECT u.iHOBBYID, h.vaHOBBYNAME, h.vaLocation
+            FROM dbo.USR_HOBBY h
+            JOIN dbo.USR_HOBBYMAP u
+            ON h.iHOBBYID = u.iHOBBYID
+            WHERE u.iUSERID = <cfqueryparam value="#userID#" cfsqltype="cf_sql_integer">
         </cfquery>
 
         <cfreturn hobbiesDetails>

@@ -6,8 +6,8 @@
 
     <cfquery name="userDetails">
       SELECT * 
-      FROM biodata
-      WHERE userID = <cfqueryparam value="#val(userID)#" cfsqltype="cf_sql_integer">
+      FROM dbo.USR_DATA
+      WHERE iUSERID = <cfqueryparam value="#val(userID)#" cfsqltype="cf_sql_integer">
     </cfquery>
 
     <cfreturn userDetails>

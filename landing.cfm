@@ -10,7 +10,7 @@
 	userID="#SESSION.userID#"
 	returnvariable="fullBiodata"
 >
-<cfset maskVal = (isQuery(fullBiodata) && fullBiodata.recordCount GT 0) ? val(fullBiodata.contactMask) : 0>
+<cfset maskVal = (isQuery(fullBiodata) && fullBiodata.recordCount GT 0) ? val(fullBiodata.bCONTACTMASK) : 0>
 
 <cfinvoke
   component="components.professions"
@@ -74,29 +74,29 @@
           <div class="card-body">
             <cfif isQuery(fullBiodata) && fullBiodata.recordCount GT 0>
               <cfset profLabel=(isQuery(professionDetails) && professionDetails.recordCount GT 0 &&
-                len(trim(professionDetails.name))) ? professionDetails.name : "Not specified">
+                len(trim(professionDetails.vaPROFNAME))) ? professionDetails.vaPROFNAME : "Not specified">
                 <cfoutput>
                   <dl class="row mb-0">
                     <dt class="col-sm-4">Name</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.name)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.vaNAME)#</dd>
 
                     <dt class="col-sm-4">Email</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.email)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.vaEMAIL)#</dd>
 
                     <dt class="col-sm-4">IC</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.IC)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.vaIC)#</dd>
 
                     <dt class="col-sm-4">Date of Birth</dt>
-                    <dd class="col-sm-8">#encodeForHTML(dateFormat(fullBiodata.dob, "yyyy-mm-dd"))#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(dateFormat(fullBiodata.dtDOB, "yyyy-mm-dd"))#</dd>
 
                     <dt class="col-sm-4">Age / Gender</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.age)# / #encodeForHTML(fullBiodata.gender)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.siAGE)# / #encodeForHTML(fullBiodata.aGENDER)#</dd>
 
                     <dt class="col-sm-4">Profession</dt>
                     <dd class="col-sm-8">#encodeForHTML(profLabel)#</dd>
 
                     <dt class="col-sm-4">About Me</dt>
-                    <dd class="col-sm-8 mb-0">#encodeForHTML(fullBiodata.aboutme)#</dd>
+                    <dd class="col-sm-8 mb-0">#encodeForHTML(fullBiodata.vaABOUTME)#</dd>
                   </dl>
                 </cfoutput>
                 <cfelse>
@@ -137,8 +137,8 @@
             <ul class="list-group list-group-flush">
               <cfoutput query="hobbiesDetails">
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                  <span>#encodeForHTML(hobbiesDetails.name)#</span>
-                  <span class="badge badge-light border">#encodeForHTML(hobbiesDetails.location)#</span>
+                  <span>#encodeForHTML(hobbiesDetails.vaHOBBYNAME)#</span>
+                  <span class="badge badge-light border">#encodeForHTML(hobbiesDetails.vaLOCATION)#</span>
                 </li>
               </cfoutput>
             </ul>

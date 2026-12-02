@@ -33,12 +33,6 @@
 
 </cfif>
 
-
-<cfif queryResult.recordCount gt 0>
-  <cfset SESSION.errorMsg = "Email is already registered">
-  <cflocation  url="register.cfm" addtoken="false">
-</cfif>
-
 <!--- CHECKING DATE IS VALID --->
 <cfif NOT isDate(FORM.dob)>
   <cfset SESSION.errorMsg = "Date of birth is invalid.">
@@ -73,7 +67,7 @@
 <cfset newUserID = 0>
 <cfset spResult = 0>
 
-<cfstoredproc procedure="dbo.sspUSRDataInsert" datasource="#this.datasource#">
+<cfstoredproc procedure="dbo.sspUSRDataInsert">
 
   <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_name"          value="#trim(FORM.name)#">
   <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_email"         value="#trim(FORM.email)#">
@@ -88,12 +82,12 @@
   <cfprocparam cfsqltype="CF_SQL_MONEY"     type="in" dbvarname="@amn_expectedsal"  value="#val(FORM.expectedSal)#">
   <cfprocparam cfsqltype="CF_SQL_NUMERIC"   type="in" dbvarname="@an_expyears"      value="#val(FORM.expYears)#" scale="1">
 
-  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="out" dbvarname="@ai_new_userid"   variable="newUserID">
+  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="out" dbvarname="@ai_newuserid"   variable="newUserID">
   <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="out" dbvarname="@ai_result"       variable="spResult">
 </cfstoredproc>
 
 <!--- HANDLE ERRORR : -1 (DUPLICATED EMAIL) --->
-<cfif spResult="-1">
+<cfif spResult EQ -1>
   <cfset SESSION.errorMsg = "This email is already registered.">
   <cflocation url="register.cfm" addtoken="false">
 </cfif>
@@ -104,7 +98,7 @@
   <cflocation url="register.cfm" addtoken="false">
 </cfif>
 
-<cfstoredproc procedure="dbo.sspUSRHobbySync" datasource="#this.datasource#">
+<cfstoredproc procedure="dbo.sspUSRHobbySync">
   <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="in" dbvarname="@ai_userid"  value="#newUserID#">
   <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_hobbyID" value="#FORM.hobby#">
 
