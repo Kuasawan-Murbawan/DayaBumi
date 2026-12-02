@@ -1,0 +1,11 @@
+
+// 1. DECLARE ALL VARIABLES AND SERVICE
+<cfset variable = expression>
+
+// 2. FETCH ALL DATA FROM FORM
+
+
+// 3. VALIDATE ALL INPUT
+
+
+// 4. IMPLEMENT UPDATE USING sspUSRDataUpdate
