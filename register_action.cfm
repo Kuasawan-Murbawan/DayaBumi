@@ -6,11 +6,13 @@
 <cfparam  name="FORM.dob" default="">
 <cfparam  name="FORM.aboutme" default="">
 <cfparam  name="FORM.profession" default="">
-<cfparam name="FORM.hobby" default="">
-<cfparam  name="FORM.ic" default="">
+<cfparam  name="FORM.hobby" default="">
+<cfparam  name="FORM.IC" default="">
 <cfparam  name="FORM.age" default="">
 <cfparam  name="FORM.gender" default="">
 <cfparam  name="FORM.contactpreference" default="0">
+<cfparam  name="FORM.expectedSal" default="0">
+<cfparam  name="FORM.expYears" default="0">
 
 <!---  avoid users from accessing the url directly without submitting form --->
 <cfif CGI.REQUEST_METHOD eq "GET" || structIsEmpty(FORM)>
@@ -31,20 +33,28 @@
 
 </cfif>
 
-<!--- CHECKING DUPLICATE EMAIL --->
-<cfquery name="queryResult">
-  SELECT userID FROM biodata WHERE email = <cfqueryparam value="#trim(FORM.email)#" cfsqltype="cf_sql_varchar">
-</cfquery>
 
 <cfif queryResult.recordCount gt 0>
   <cfset SESSION.errorMsg = "Email is already registered">
   <cflocation  url="register.cfm" addtoken="false">
 </cfif>
 
+<!--- CHECKING DATE IS VALID --->
+<cfif NOT isDate(FORM.dob)>
+  <cfset SESSION.errorMsg = "Date of birth is invalid.">
+  <cflocation url="register.cfm" addtoken="false">
+</cfif>
+
+<!--- CHECKING PROFESSION IS VALID --->
+<cfif NOT isNumeric(FORM.profession) OR val(FORM.profession) LTE 0>
+  <cfset SESSION.errorMsg = "Please select a valid profession.">
+  <cflocation url="register.cfm" addtoken="false">
+</cfif>
+
 <!--- CHECKING IF PASSWORD MATCHES --->
 <cfif compare(FORM.password, FORM.confirmpassword) NEQ 0>
-    <cfset SESSION.errorMsg = "Passwords do not match.">
-    <cflocation url="register.cfm" addtoken="false">
+  <cfset SESSION.errorMsg = "Passwords do not match.">
+   <cflocation url="register.cfm" addtoken="false">
 </cfif>
 
 <!--- HASHING PASSWORD --->
@@ -59,49 +69,48 @@
   </cfif>
 </cfloop>
 
-<!--- INSERT INTO DATABASE --->
-<cftransaction>
-  <cfquery name="qInsertUser" result="insertResult">
-    INSERT INTO biodata (
-          name, email, passwordHash, dob, aboutme, profID, IC, age, gender, contactMask
-      )
-      VALUES (
-        <cfqueryparam value="#trim(FORM.name)#" cfsqltype="cf_sql_varchar">,
-          <cfqueryparam value="#trim(FORM.email)#" cfsqltype="cf_sql_varchar">,
-          <cfqueryparam value="#hashedPassword#" cfsqltype="cf_sql_varchar">,
-          <cfqueryparam value="#FORM.dob#" cfsqltype="cf_sql_date">,
-          <cfqueryparam value="#trim(FORM.aboutme)#" cfsqltype="cf_sql_longvarchar">,
-          <cfqueryparam value="#val(FORM.profession)#" cfsqltype="cf_sql_integer">,
-          <cfqueryparam value="#trim(FORM.IC)#" cfsqltype="cf_sql_varchar">,
-          <cfqueryparam value="#val(FORM.age)#" cfsqltype="cf_sql_integer">,
-          <cfqueryparam value="#trim(FORM.gender)#" cfsqltype="cf_sql_char">,
-          <cfqueryparam value="#contactMask#" cfsqltype="cf_sql_integer">
-      )
-  </cfquery>
+<!--- INSERT INTO DATABASE using STORED PROCEDURE--->
+<cfset newUserID = 0>
+<cfset spResult = 0>
 
-  <!---   INSERT hobby into UserHobbies table --->
-  <cfset newUserID = insertResult.generatedKey>
+<cfstoredproc procedure="dbo.sspUSRDataInsert" datasource="#this.datasource#">
 
-  <cfif len(trim(FORM.hobby))>
+  <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_name"          value="#trim(FORM.name)#">
+  <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_email"         value="#trim(FORM.email)#">
+  <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_passwdhash"    value="#hashedPassword#">
+  <cfprocparam cfsqltype="CF_SQL_TIMESTAMP" type="in" dbvarname="@adt_dob"          value="#FORM.dob#">
+  <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_aboutme"       value="#trim(FORM.aboutme)#">
+  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="in" dbvarname="@ai_profid"        value="#val(FORM.profession)#">
+  <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_ic"            value="#trim(FORM.IC)#">
+  <cfprocparam cfsqltype="CF_SQL_SMALLINT"  type="in" dbvarname="@asi_age"          value="#val(FORM.age)#">
+  <cfprocparam cfsqltype="CF_SQL_CHAR"      type="in" dbvarname="@aa_gender"        value="#trim(FORM.gender)#">
+  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="in" dbvarname="@ab_contactmask"   value="#contactMask#">
+  <cfprocparam cfsqltype="CF_SQL_MONEY"     type="in" dbvarname="@amn_expectedsal"  value="#val(FORM.expectedSal)#">
+  <cfprocparam cfsqltype="CF_SQL_NUMERIC"   type="in" dbvarname="@an_expyears"      value="#val(FORM.expYears)#" scale="1">
 
-    <cfloop list="#FORM.hobby#" index="item">
+  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="out" dbvarname="@ai_new_userid"   variable="newUserID">
+  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="out" dbvarname="@ai_result"       variable="spResult">
+</cfstoredproc>
 
-      <cfif isNumeric(item)>
+<!--- HANDLE ERRORR : -1 (DUPLICATED EMAIL) --->
+<cfif spResult="-1">
+  <cfset SESSION.errorMsg = "This email is already registered.">
+  <cflocation url="register.cfm" addtoken="false">
+</cfif>
 
-          <cfquery>
-          INSERT INTO UserHobbies (UserID, HobbyID)
-          VALUES (
-            <cfqueryparam value="#newUserID#" cfsqltype="cf_sql_integer">,
-            <cfqueryparam value="#val(item)#" cfsqltype="cf_sql_integer">
-          )
-        </cfquery>
+<!--- Handle unexpected failure --->
+<cfif spResult NEQ 1 OR newUserID LTE 0>
+  <cfset SESSION.errorMsg = "Unable to complete registration. Please try again.">
+  <cflocation url="register.cfm" addtoken="false">
+</cfif>
 
-      </cfif>
-    </cfloop>
-  </cfif>
+<cfstoredproc procedure="dbo.sspUSRHobbySync" datasource="#this.datasource#">
+  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="in" dbvarname="@ai_userid"  value="#newUserID#">
+  <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="in" dbvarname="@as_hobbyID" value="#FORM.hobby#">
 
-</cftransaction>
-
+  <cfprocparam cfsqltype="CF_SQL_INTEGER"   type="out" dbvarname="@ai_result" variable="spHobbySyncResult">
+  <cfprocparam cfsqltype="CF_SQL_NVARCHAR"  type="out" dbvarname="@as_errmsg" variable="spHobbyErrMsg">
+</cfstoredproc>
 
 <cfset SESSION.successMsg = "Registration successful, please log in">
 <cflocation url="login.cfm" addtoken="false">

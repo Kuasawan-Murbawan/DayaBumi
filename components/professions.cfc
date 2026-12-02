@@ -4,7 +4,7 @@
     <cffunction  name="getAllProfessions" returntype="query">
 
         <cfquery name="allProfessions">
-            SELECT profID, name from profession
+            SELECT iPROFID, vaPROFNAME from dbo.USR_PROF WHERE btACTIVE=1
         </cfquery>
 
         <cfreturn allProfessions>

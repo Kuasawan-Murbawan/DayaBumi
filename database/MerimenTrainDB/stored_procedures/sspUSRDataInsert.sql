@@ -2,7 +2,7 @@
 USE MerimenTrainDB;
 GO
 
-CREATE OR ALTER PROCEDURE sspUSRDataInsert
+CREATE OR ALTER PROCEDURE dbo.sspUSRDataInsert
 
   @as_name          NVARCHAR(255),
   @as_email         NVARCHAR(255),

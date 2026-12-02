@@ -86,7 +86,7 @@
                   <select class="form-control" id="profession" name="profession" required>
                     <option value="">--- Select ---</option>
                     <cfoutput query="professions">
-                      <option value="#encodeForHTML(professions.profID)#">#encodeForHTML(professions.name)#</option>
+                      <option value="#encodeForHTML(professions.IprofID)#">#encodeForHTML(professions.vaprofname)#</option>
                     </cfoutput>
                   </select>
                 </div>
@@ -120,8 +120,8 @@
                   <label class="d-block">Hobbies</label>
                   <cfoutput query="hobbies">
                     <div class="form-check">
-                      <input type="checkbox" class="form-check-input" id="hobby_#encodeForHTML(hobbies.hobbyID)#" name="hobby" value="#encodeForHTML(hobbies.hobbyID)#">
-                      <label class="form-check-label" for="hobby_#encodeForHTML(hobbies.hobbyID)#">#encodeForHTML(hobbies.name)#</label>
+                      <input type="checkbox" class="form-check-input" id="hobby_#encodeForHTML(hobbies.ihobbyID)#" name="hobby" value="#encodeForHTML(hobbies.ihobbyID)#">
+                      <label class="form-check-label" for="hobby_#encodeForHTML(hobbies.ihobbyID)#">#encodeForHTML(hobbies.vahobbyname)#</label>
                     </div>
                   </cfoutput>
                 </div>
@@ -136,6 +136,21 @@
                       </div>
                     </cfoutput>
                   </cfloop>
+                </div>
+              </div>
+
+              <hr class="my-4">
+              <h2 class="h6 text-uppercase text-muted mb-3">Experience</h2>
+
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="yoe">Years of Experience</label>
+                  <input type="number" class="form-control" id="yoe" name="expYears" placeholder="2" required>
+                </div>
+
+                <div class="form-group col-md-6">
+                  <label for="expectedSalary">Expected Salary (MYR)</label>
+                  <input type="number" class="form-control" id="expectedSalary" name="expectedSal" placeholder="5000" required>
                 </div>
               </div>
 
