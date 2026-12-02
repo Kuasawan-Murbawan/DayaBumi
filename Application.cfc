@@ -6,7 +6,7 @@ component{
     this.applicationTimeout = createTimeSpan(1,0,0,0); // 1 day
     this.sessionManagement = true; // enable session
     this.sessionTimeout = createTimespan(0, 0, 30, 0) // 30 mins timeout session
-    this.datasource = "CFTrainingDSN";
+    this.datasource = "MerimenTrainDSN";
 
     // RUNS WHEN APP STARTS
     public boolean function onApplicationStart(){
@@ -39,7 +39,21 @@ component{
         var requestedFile = listLast(arguments.targetPage, "/\");
 
         // Route Protection: Block unauthenticated access to landing.cfm
-        if(requestedFile == "landing.cfm" && (!structKeyExists(SESSION, "isLoggedIn") || !SESSION.isLoggedIn)){
+        if  (
+                (
+                    requestedFile == "landing.cfm" ||
+                    requestedFile == "edit_profile.cfm" ||
+                    requestedFile == "edit_profile_action.cfm" ||
+                    requestedFile == "directory.cfm" ||
+                    requestedFile == "delete_action.cfm" 
+                )             
+                && 
+                (
+                    !structKeyExists(SESSION, "isLoggedIn") 
+                    || !SESSION.isLoggedIn
+                )
+            )
+        {
             SESSION.errorMsg = "Please log in to access your dashboard";
             location(url="login.cfm", addToken="false");
         }
