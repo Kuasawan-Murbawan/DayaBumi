@@ -22,6 +22,7 @@
   SELECT iUSERID, vaEMAIL, vaNAME, vaPASSWDHASH  
   FROM dbo.USR_DATA 
   WHERE vaEMAIL=<cfqueryparam value="#trim(FORM.email)#" cfsqltype="CF_SQL_VARCHAR">
+  AND btActive=1
 </cfquery>
 
 <cfset hashPw = lcase(hash(trim(FORM.password), "SHA-256"))>
