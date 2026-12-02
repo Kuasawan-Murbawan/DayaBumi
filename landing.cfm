@@ -122,6 +122,11 @@
               </div>
           </cfif>
         </div>
+
+        <div class="card shadow-sm mt-4">
+            <a href="delete_action.cfm" class="btn btn-danger px-4" onclick="return confirm('Are you sure?');">
+            Deactivate My Account
+            </a>
       </div>
     </div>
   </div>

@@ -152,4 +152,22 @@
 
   </cffunction>
 
+<!--- DELETE USER DATA --->
+  <cffunction name="deleteUserData" returntype="struct">
+      <cfargument name="currentUserID" type="numeric" required="true">
+      <cfargument name="hardDel" type="numeric" required="true">
+
+    <cfset var spResult = 0>
+    <cfset var response = {}>
+
+      <cfstoredproc procedure="dbo.sspUSRDataDelete">
+        <cfprocparam cfsqltype="CF_SQL_INTEGER" type="in" dbvarname="@ai_userid" value="#val(arguments.currentUserID)#">
+        <cfprocparam cfsqltype="CF_SQL_BIT" type="in" dbvarname="@abt_harddel" value="#val(arguments.hardDel)#">
+        <cfprocparam cfsqltype="CF_SQL_INTEGER" type="out" dbvarname="@ai_result" variable="spResult">
+      </cfstoredproc>
+
+    <cfset response.result = val(spResult)>
+    <cfreturn response>
+  </cffunction>
+
 </cfcomponent>
