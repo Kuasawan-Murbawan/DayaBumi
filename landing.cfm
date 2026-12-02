@@ -1,37 +1,10 @@
+<cfset userSvc = createObject("component", "components.UserService")>
+<cfset fullBiodata = userSvc.getFullBiodata2(SESSION.userID)>
+<cfset qUser = fullBiodata.user>
+<cfset qHobbies = fullBiodata.hobbies>
+<cfset selectedContacts = userSvc.getContactPreference(qUser.bCONTACTMASK)>
 
-<cfset professionDetails="">
-<cfset hobbiesDetails="">
-<cfset fullBiodata="">
-<cfset contactPrefs= []>
-
-<cfinvoke
-	component="components.biodata"
-	method="getFullBiodata"
-	userID="#SESSION.userID#"
-	returnvariable="fullBiodata"
->
-<cfset maskVal = (isQuery(fullBiodata) && fullBiodata.recordCount GT 0) ? val(fullBiodata.bCONTACTMASK) : 0>
-
-<cfinvoke
-  component="components.professions"
-  method="getProfessionByID"
-  userID="#SESSION.userID#"
-  returnvariable="professionDetails"
->
-
-<cfinvoke
-  component="components.hobbies"
-  method="getHobbyByUserID2"
-  userID="#SESSION.userID#"
-  returnvariable="hobbiesDetails"
-  >
-
-<cfinvoke
-  component="components.biodata"
-  method="getContactPreference"
-  contactMask="#maskVal#"
-  returnvariable="contactPrefs"
->
+<cfset maskVal = (isQuery(qUser) && qUser.recordCount GT 0) ? val(qUser.bCONTACTMASK) : 0>
 
 <html>
 
@@ -72,31 +45,30 @@
         <div class="card shadow-sm mb-4">
           <div class="card-header font-weight-bold">Biodata &amp; Profession</div>
           <div class="card-body">
-            <cfif isQuery(fullBiodata) && fullBiodata.recordCount GT 0>
-              <cfset profLabel=(isQuery(professionDetails) && professionDetails.recordCount GT 0 &&
-                len(trim(professionDetails.vaPROFNAME))) ? professionDetails.vaPROFNAME : "Not specified">
+            <cfif isQuery(qUser) && qUser.recordCount GT 0>
+              <cfset profLabel=(isQuery(qUser) && qUser.recordCount GT 0 && len(trim(qUser.vaPROFNAME))) ? qUser.vaPROFNAME : "Not specified">
                 <cfoutput>
                   <dl class="row mb-0">
                     <dt class="col-sm-4">Name</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.vaNAME)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(qUser.vaNAME)#</dd>
 
                     <dt class="col-sm-4">Email</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.vaEMAIL)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(qUser.vaEMAIL)#</dd>
 
                     <dt class="col-sm-4">IC</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.vaIC)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(qUser.vaIC)#</dd>
 
                     <dt class="col-sm-4">Date of Birth</dt>
-                    <dd class="col-sm-8">#encodeForHTML(dateFormat(fullBiodata.dtDOB, "yyyy-mm-dd"))#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(dateFormat(qUser.dtDOB, "yyyy-mm-dd"))#</dd>
 
                     <dt class="col-sm-4">Age / Gender</dt>
-                    <dd class="col-sm-8">#encodeForHTML(fullBiodata.siAGE)# / #encodeForHTML(fullBiodata.aGENDER)#</dd>
+                    <dd class="col-sm-8">#encodeForHTML(qUser.siAGE)# / #encodeForHTML(qUser.aGENDER)#</dd>
 
                     <dt class="col-sm-4">Profession</dt>
                     <dd class="col-sm-8">#encodeForHTML(profLabel)#</dd>
 
                     <dt class="col-sm-4">About Me</dt>
-                    <dd class="col-sm-8 mb-0">#encodeForHTML(fullBiodata.vaABOUTME)#</dd>
+                    <dd class="col-sm-8 mb-0">#encodeForHTML(qUser.vaABOUTME)#</dd>
                   </dl>
                 </cfoutput>
                 <cfelse>
@@ -108,10 +80,10 @@
         <div class="card shadow-sm">
           <div class="card-header font-weight-bold">Contact Preferences</div>
           <div class="card-body">
-            <cfif arrayLen(contactPrefs) GT 0>
+            <cfif arrayLen(selectedContacts) GT 0>
               <cfoutput>
                 <div class="mb-2">
-                  <cfloop array="#contactPrefs#" item="prefLabel">
+                  <cfloop array="#selectedContacts#" item="prefLabel">
                     <span class="badge badge-info p-2 mr-1 mb-1">#encodeForHTML(prefLabel)#</span>
                   </cfloop>
                 </div>
@@ -133,12 +105,12 @@
       <div class="col-lg-5 mb-4">
         <div class="card shadow-sm">
           <div class="card-header font-weight-bold">Hobbies</div>
-          <cfif isQuery(hobbiesDetails) && hobbiesDetails.recordCount GT 0>
+          <cfif isQuery(qHobbies) && qHobbies.recordCount GT 0>
             <ul class="list-group list-group-flush">
-              <cfoutput query="hobbiesDetails">
+              <cfoutput query="qHobbies">
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                  <span>#encodeForHTML(hobbiesDetails.vaHOBBYNAME)#</span>
-                  <span class="badge badge-light border">#encodeForHTML(hobbiesDetails.vaLOCATION)#</span>
+                  <span>#encodeForHTML(qHobbies.vaHOBBYNAME)#</span>
+                  <span class="badge badge-light border">#encodeForHTML(qHobbies.vaLOCATION)#</span>
                 </li>
               </cfoutput>
             </ul>
