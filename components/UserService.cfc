@@ -1,19 +1,6 @@
 
 <cfcomponent>
 
-  <!--- OLD IMPLEMENTATION: cfinvoke --->
-  <cffunction  name="getFullBiodata" returntype="query">
-    <cfargument  name="userID" required="yes">
-
-    <cfquery name="userDetails">
-      SELECT * 
-      FROM dbo.USR_DATA
-      WHERE iUSERID = <cfqueryparam value="#val(userID)#" cfsqltype="cf_sql_integer">
-    </cfquery>
-
-    <cfreturn userDetails>
-  </cffunction>
-
   <!--- INSERT USER DATA --->
   <cffunction name="registerUser" access="public" returntype="struct">
     <cfargument name="name" type="string" required="true">
