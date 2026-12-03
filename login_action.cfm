@@ -20,7 +20,7 @@
 
 <cfquery name="qUser">
   SELECT iUSERID, vaEMAIL, vaNAME, vaPASSWDHASH  
-  FROM dbo.USR_DATA 
+  FROM dbo.USR_DATA WITH (NOLOCK)
   WHERE vaEMAIL=<cfqueryparam value="#trim(FORM.email)#" cfsqltype="CF_SQL_VARCHAR">
   AND btActive=1
 </cfquery>

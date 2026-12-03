@@ -4,7 +4,8 @@
     <cffunction  name="getAllHobbies" returntype="query">
 
         <cfquery name="hobbies">
-                SELECT iHOBBYID, vaHOBBYNAME, vaLocation from dbo.USR_HOBBY WITH (NOLOCK)
+                SELECT iHOBBYID, vaHOBBYNAME, vaLocation 
+                from dbo.USR_HOBBY WITH (NOLOCK)
         </cfquery>
 
         <cfreturn hobbies>
