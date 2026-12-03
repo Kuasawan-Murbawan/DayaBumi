@@ -34,4 +34,16 @@
 
     </cffunction>
 
+    <cffunction name="getAverageExpSal" returntype="query">
+        <cfquery name="allProfessions">
+            SELECT P.vaPROFNAME, AVG(U.mnEXPECTEDSAL) AS AVERAGE_SALARY
+            FROM USR_DATA U WITH (NOLOCK)
+            JOIN USR_PROF P WITH (NOLOCK)
+            ON U.iPROFID=P.iPROFID
+            GROUP BY P.vaPROFNAME
+        </cfquery>
+
+        <cfreturn allProfessions>
+    </cffunction>
+
 </cfcomponent>
