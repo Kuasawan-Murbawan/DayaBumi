@@ -1,6 +1,6 @@
 # MRM-Standard User Portal & SQL Optimization Lab (v2)
 
-A hands-on exploration and learning project that evolves a basic ColdFusion biodata portal (**v1 Dayabumi**) into an enterprise-style full-CRUD web application backed by **Stored Procedures**, **MRM naming conventions**, and **SQL query performance tuning**.
+A hands-on exploration and learning project that evolves a basic ColdFusion biodata portal **[v1 Dayabumi](https://github.com/Kuasawan-Murbawan/DayaBumi/releases/tag/v1.0-CFTrainingDB)** into an enterprise-style full-CRUD web application backed by **Stored Procedures**, **MRM naming conventions**, and **SQL query performance tuning**.
 
 
 ---
